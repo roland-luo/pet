@@ -1,6 +1,22 @@
-.m2/*
-.mysql-data/*
-.vite
-froentend/node_modules/*
-frontend/dist/*
+# OS
 .DS_Store
+
+# Dependencies and local caches
+node_modules/
+frontend/node_modules/
+.m2/
+.vite/
+
+# Build outputs
+backend/target/
+frontend/dist/
+frontend/unpackage/
+
+# Local runtime data
+.mysql-data/
+*.log
+
+# Local environment files
+.env
+.env.*
+!.env.example

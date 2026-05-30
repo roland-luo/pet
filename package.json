@@ -1,0 +1,22 @@
+{
+  "name": "pet-platform-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo for the pet platform uni-app frontend and Spring Boot backend.",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev:h5",
+    "dev:h5": "npm run dev:frontend",
+    "dev:backend": "./scripts/backend-dev.sh",
+    "frontend:type-check": "npm --prefix frontend run type-check",
+    "frontend:build:h5": "npm --prefix frontend run build:h5",
+    "frontend:build:mp-weixin": "npm --prefix frontend run build:mp-weixin",
+    "backend:test": "./scripts/mvnw-local.sh -f backend/pom.xml test",
+    "backend:package": "./scripts/mvnw-local.sh -f backend/pom.xml -DskipTests package",
+    "check": "npm run frontend:type-check && npm run backend:test",
+    "build": "npm run frontend:build:h5 && npm run frontend:build:mp-weixin && npm run backend:package"
+  },
+  "engines": {
+    "node": ">=18",
+    "java": ">=17"
+  }
+}
